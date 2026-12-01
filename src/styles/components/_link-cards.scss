@@ -1,0 +1,50 @@
+@use '../utilities' as *;
+
+// A framed site and its open link. The link is always shown because a frame
+// blocked by the framed site's headers reports nothing to the page.
+.link-card {
+  background-color: theme(surface);
+  border: 1px solid theme(border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  iframe {
+    border: 0;
+    border-top: 1px solid theme(border-subtle);
+    display: block;
+  }
+}
+
+.link-card__bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm $space-md;
+  justify-content: space-between;
+  padding: $space-sm $space-md;
+}
+
+.link-card__title {
+  font-size: 22px;
+  margin: 0;
+  text-align: left;
+}
+
+.link-card__open {
+  background-color: color(primary, mild);
+  color: color(gray, light);
+  display: inline-block;
+  font-size: 16px;
+  line-height: 16px;
+  min-width: 80px;
+  padding: $space-sm $space-md;
+  text-align: center;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    background-color: color(primary, mid);
+    text-decoration: none;
+  }
+}
