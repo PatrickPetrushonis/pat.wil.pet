@@ -20,7 +20,7 @@ export default function App() {
           <h1>Patrick Petrushonis</h1>
           <div className="flex-content">
             {SITES.map(({ name, url }) => (
-              <article key={url} className="flex__small--12 flex__large--6">
+              <article key={url} className="flex__small--12 flex__large--6 flex__wide--4">
                 <div className="link-card">
                   <div className="link-card__bar">
                     <h2 className="link-card__title">{name}</h2>
