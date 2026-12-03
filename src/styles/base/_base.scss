@@ -51,6 +51,10 @@ h2 {
   }
 }
 
+p {
+  margin: 0 0 $space-md;
+}
+
 a {
   color: theme(link);
   font-weight: 700;
@@ -61,16 +65,11 @@ a {
   }
 }
 
-// Keyboard focus.
+// Keyboard focus. A component on a fixed-appearance brand bar overrides the
+// color because the bar is dark in both themes.
 :focus-visible {
   outline: 2px solid theme(focus);
   outline-offset: 2px;
-}
-
-// The element React mounts into. A percentage min-height on
-// .main-container resolves only against a parent with a definite height.
-.mount {
-  height: 100%;
 }
 
 .main-container {
@@ -83,6 +82,7 @@ a {
 
 .main-content {
   margin: 0 auto;
+  padding: $header-height 0 $footer-height;
 }
 
 @media (prefers-reduced-motion: reduce) {

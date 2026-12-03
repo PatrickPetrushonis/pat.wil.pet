@@ -35,6 +35,10 @@ $space-sm: 11px;
 $space-md: 22px;
 $space-lg: 44px;
 
+// Fixed-bar geometry. This site has no fixed bars.
+$header-height: 0;
+$footer-height: 0;
+
 // Motion
 $transition: all 0.3s ease-out;
 
