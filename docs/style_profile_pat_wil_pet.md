@@ -1,0 +1,197 @@
+# Style profile: pat.wil.pet
+
+Profile for the SCSS style guide (§16). It holds every fact specific to pat.wil.pet (Vite, React 19 TSX). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
+
+*Last reviewed: 2026-12-02. Stack: Vite with Dart Sass (the `sass` package; installing it is enough for `.scss`, no Vite plugin: [Vite docs](https://vite.dev/guide/features)), module system (`@use`, `@forward`, `sass:math`), loaded through `src/styles/main.scss`, imported by `src/main.tsx`. Markup is React 19 TSX and `index.html`. Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+
+---
+
+## 0.13 Code outside the styles
+
+Behavior of every file under `src/` other than `main.tsx`, `App.tsx` and `styles/` is Unknown until read (0.13).
+
+## 1.1 Layout
+
+```
+src/styles/
+├── main.scss                 entry: the only file that loads base/ and components/ partials
+├── utilities/
+│   ├── _index.scss           forwards functions, mixins, variables
+│   ├── _variables.scss       every token
+│   ├── _functions.scss       color(), theme()
+│   ├── _mixins.scss          breakpoint(), lift-on-hover
+│   ├── _themes.scss          emits the theme custom properties
+│   └── _helpers.scss         single-purpose utility classes
+├── base/
+│   ├── _app-root.scss        React mount point height
+│   ├── _base.scss            element defaults, page shell, focus, reduced motion
+│   └── _grid.scss            12-column flex grid
+└── components/
+    ├── _sections.scss        page section width and padding
+    └── _link-cards.scss      framed site preview and open link
+```
+
+## 1.4 Reference site
+
+The reference site is the base site (`patrick-petrushonis`, profile `style_profile_base_site.md`). These partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
+
+| Partial | Relation to the base site |
+|---|---|
+| `utilities/_functions`, `_helpers`, `_index`, `_mixins`, `_themes` | identical |
+| `utilities/_variables` | differs: `$header-height` and `$footer-height` are `0`; no `$header-height-mobile`, `$return-top-offset`, `$prose-*`, `$header-container` |
+| `base/_base`, `base/_grid` | identical |
+| `base/_app-root` | new here |
+| `components/_sections` | differs: holds only `.section__content`; no `.section__container`, `.section__title`, `.section__rule--*`, `.flex__small--alt` |
+| `components/_link-cards` | new here |
+| `main.scss` | differs: loads this repository's partials |
+| `_about`, `_buttons`, `_footer`, `_header`, `_projects`, `_prose`, `_theme-toggle` | base site only |
+
+The checker does not compare this table; 1.4.3 covers it.
+
+## 2.2 Token reference
+
+| Group | Tokens |
+|---|---|
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark` |
+| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Font | `$font-family` |
+| Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
+| Fixed-bar geometry | `$header-height` 0, `$footer-height` 0 |
+| Motion | `$transition` (`all 0.3s ease-out`) |
+| Grid | `$grid-columns` 12, `$grid-gutter` |
+| Layering | None |
+
+## 2.3 Derived values
+
+The site has no fixed bar, so `$header-height` and `$footer-height` are `0`; `.main-content` in `_base.scss` reserves nothing. A fixed bar added later sets both tokens from its component's own sizes (2.3.2). No script constant mirrors a CSS value.
+
+## 3.1 Brand elements
+
+`color()` applies to the brand fill `.link-card__open`.
+
+## 3.2 Roles
+
+| Role | Purpose | Light | Dark |
+|---|---|---|---|
+| `surface` | Page background | gray-light `#f5f5f5` | gray-jet `#212121` |
+| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
+| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `link` | Link text | primary-mild `#006cb2` | primary-light `#009bff` |
+| `focus` | Focus outline | primary-mild `#006cb2` | primary-light `#009bff` |
+| `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
+| `border-subtle` | Dividers, card borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
+| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `fill-strong` | Solid fills | gray-jet `#212121` | gray-mid `#616161` |
+
+## 3.4 Theme mechanics
+
+`index.html`, `main.tsx` and `App.tsx` set no `data-theme`. The dark values apply through the `prefers-color-scheme` block of `_themes.scss` (3.4.8). The site has no theme toggle and no saved theme key.
+
+## 3.5 Contrast
+
+**3.5.1** Each role meets its threshold against `surface` in both themes:
+
+| Role | Required | Light | Dark |
+|---|---|---|---|
+| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.09 | 14.77, 8.57, 5.47 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 5.09, 5.68, 14.77 | 5.47, 8.57, **2.60** |
+| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+
+The text of `.link-card__open` (`gray-light`) on its fill (`primary-mild`) is the same color pair as `link` on `surface` in the light theme, 5.09:1. The hover fill `primary-mid` is darker, so the ratio is higher.
+
+Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. A control that uses `fill-strong` also carries `border-strong` and a text or weight change.
+
+## 4.3 Image mixins
+
+None.
+
+## 5.4 Cascade order
+
+No component rule wins by load order. The grid classes win by emit order (5.4.2).
+
+## 7.1 Rows outside the grid
+
+`.link-card__bar` is a flex row with `gap` and `$space-*`.
+
+## 7.2 Mount point
+
+The React mount point is `#root` in `index.html`; it carries the class `.app-root`, which has `height: 100%`. A style for `#root` goes on `.app-root` (5.1.2).
+
+## 8.1 Coupled sub-blocks
+
+None.
+
+## 8.2 Hover and transitions
+
+`.link-card__open` darkens its fill on hover (8.2.1).
+
+## 9.1 Heading exceptions
+
+`.link-card__title` sets its own size and alignment.
+
+## 9.2 Long-form content
+
+None.
+
+## 11.5 Control sizes
+
+`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide.
+
+## 11.7 Status text
+
+None. The site has no status indicators.
+
+## 11.8 Expanding regions and tabs
+
+None. The site has no expanding regions or tabs.
+
+## 12.1 Layout components and generated rule
+
+`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`. The site has no generated rule. Class names in `index.html` count as markup uses.
+
+## 12.2 Script-affected selectors
+
+No script or state sets a class or attribute in this repository.
+
+## 12.3 Components and hooks
+
+| Partial | Classes | Appearance |
+|---|---|---|
+| `_sections` | `.section__content` | Layout only |
+| `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
+| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
+| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_app-root` | `.app-root` | Layout only |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+
+Markup hooks with no rule: none.
+
+## 12.4 Runtime class names
+
+Applies (React). Classes are set with `className`. Every class in `App.tsx` is a static string.
+
+## 15.9 Checker settings
+
+| Key | Value |
+|---|---|
+| `stack` | React 19 TSX; Vite; Dart Sass |
+| `markup extensions` | `.tsx`, `.ts`, `.html` |
+| `markup roots` | `.`, `../index.html` |
+| `theme key files` | none |
+| `exempt roles` | `dark:fill-strong` |
+| `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
+
+Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
+
+---
+
+# References
+
+- Vite CSS and Sass: <https://vite.dev/guide/features>
+- Sass interpolation, including custom property values: <https://sass-lang.com/documentation/interpolation/>
+- Sass math module: <https://sass-lang.com/documentation//modules/math>
+- CSS Color Adjustment Module Level 1 (`color-scheme`): <https://www.w3.org/TR/css-color-adjust-1/>
+- WCAG 1.4.3 Contrast (Minimum): <https://w3c.github.io/wcag/understanding/contrast-minimum.html>
+- WCAG 1.4.11 Non-text Contrast: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>
+- Sass mixed declarations (`mixed-decls`): <https://sass-lang.com/d/mixed-decls>
