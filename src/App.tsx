@@ -1,4 +1,6 @@
 import { LinkCard } from './components/LinkCard'
+import { ThemeToggle } from './components/ThemeToggle'
+import { THEME_TOGGLE } from './utils/theme'
 
 interface LinkSite {
   name: string
@@ -15,6 +17,7 @@ const SITES: readonly LinkSite[] = [
 export default function App() {
   return (
     <div className="main-container">
+      {THEME_TOGGLE && <ThemeToggle />}
       <main className="main-content">
         <div className="section__content">
           <h1>Patrick Petrushonis</h1>

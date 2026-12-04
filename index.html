@@ -5,6 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Patrick Petrushonis</title>
     <meta name="description" content="Links to Patrick Petrushonis, Eidetus, Nine Lives Ikigai and Petlia." />
+
+    <!--
+      Sets data-theme on <html> before first paint. With the toggle off, the
+      theme is always DEFAULT_THEME. With it on, the saved choice if there is
+      one, otherwise the operating system preference. Running before the
+      stylesheet and the app bundle prevents a flash of the wrong theme.
+      TOGGLE and DEFAULT_THEME match THEME_TOGGLE and DEFAULT_THEME in
+      src/utils/theme.ts; so do the 'theme' storage key and its 'light' |
+      'dark' values.
+    -->
+    <script>
+      (function () {
+        const TOGGLE = true;
+        const DEFAULT_THEME = 'light';
+        let theme = DEFAULT_THEME;
+        if (TOGGLE) {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch {
+            // localStorage can throw (blocked storage); fall back to the OS preference below
+          }
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root" class="app-root"></div>

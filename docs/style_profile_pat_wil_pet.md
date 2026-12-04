@@ -8,7 +8,7 @@ Profile for the SCSS style guide (§16). It holds every fact specific to pat.wil
 
 ## 0.13 Code outside the styles
 
-Behavior of every file under `src/` other than `main.tsx`, `App.tsx`, `components/LinkCard.tsx` and `styles/` is Unknown until read (0.13).
+Behavior of every file under `src/` other than `main.tsx`, `App.tsx`, `components/LinkCard.tsx`, `components/ThemeToggle.tsx`, `utils/theme.ts` and `styles/` is Unknown until read (0.13).
 
 ## 1.1 Layout
 
@@ -28,7 +28,8 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _sections.scss        page section width and padding
-    └── _link-cards.scss      framed site preview and open link
+    ├── _link-cards.scss      framed site preview and open link
+    └── _theme-toggle.scss    light/dark toggle button
 ```
 
 ## 1.4 Reference site
@@ -87,7 +88,7 @@ The site has no fixed bar, so `$header-height` and `$footer-height` are `0`; `.m
 
 ## 3.4 Theme mechanics
 
-`index.html`, `main.tsx` and `App.tsx` set no `data-theme`. The dark values apply through the `prefers-color-scheme` block of `_themes.scss` (3.4.8). The site has no theme toggle and no saved theme key.
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint: the saved choice if there is one, otherwise the operating system preference. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `true`; with `false` the site shows only in `DEFAULT_THEME` (`light`) and `App.tsx` does not render `ThemeToggle.tsx`. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default. Before the toggle the site followed the operating system only, through the `prefers-color-scheme` block of `_themes.scss` (3.4.8); a visitor with no saved choice still gets that.
 
 ## 3.5 Contrast
 
@@ -153,7 +154,9 @@ None. The site has no expanding regions or tabs.
 
 ## 12.2 Script-affected selectors
 
-No script or state sets a class or attribute in this repository.
+| Selector | Set by | On | Styled in |
+|---|---|---|---|
+| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
 
 ## 12.3 Components and hooks
 
@@ -161,6 +164,7 @@ No script or state sets a class or attribute in this repository.
 |---|---|---|
 | `_sections` | `.section__content` | Layout only |
 | `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
+| `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
@@ -170,7 +174,7 @@ Markup hooks with no rule: none.
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. Every class in `App.tsx` and `LinkCard.tsx` is a static string.
+Applies (React). Classes are set with `className`. Every class in `App.tsx`, `LinkCard.tsx` and `ThemeToggle.tsx` is a static string.
 
 ## 15.9 Checker settings
 
@@ -179,11 +183,11 @@ Applies (React). Classes are set with `className`. Every class in `App.tsx` and 
 | `stack` | React 19 TSX; Vite; Dart Sass |
 | `markup extensions` | `.tsx`, `.ts`, `.html` |
 | `markup roots` | `.`, `../index.html` |
-| `theme key files` | none |
+| `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:fill-strong` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
 
-Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
+`theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
 
 ---
 
