@@ -4,7 +4,7 @@ interface LinkCardProps {
 }
 
 // A framed preview of a site with an open link. The grid classes size the card:
-// one per row, two from $small-screen, four from $medium-screen.
+// one per row, two from $small-screen, four from $large-screen.
 // Browsers do not report a frame blocked by X-Frame-Options or CSP frame-ancestors
 // to the embedding page, so the open link shows whether or not the frame loads.
 export function LinkCard({ name, url }: LinkCardProps) {

@@ -39,9 +39,10 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 |---|---|
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins`, `_themes` | identical |
 | `utilities/_variables` | differs: `$header-height` and `$footer-height` are `0`; no `$header-height-mobile`, `$return-top-offset`, `$prose-*`, `$header-container` |
-| `base/_base`, `base/_grid` | identical |
+| `base/_base` | identical |
+| `base/_grid` | differs: `.flex__wide--N` starts at `$large-screen` (the shared copy: `$medium-screen`) |
 | `base/_app-root` | new here |
-| `components/_sections` | differs: holds only `.section__content`; no `.section__container`, `.section__title`, `.section__rule--*`, `.flex__small--alt` |
+| `components/_sections` | differs: holds only `.section__content`, with no `max-width`; no `.section__container`, `.section__title`, `.section__rule--*`, `.flex__small--alt` |
 | `components/_link-cards` | new here |
 | `main.scss` | differs: loads this repository's partials |
 | `_about`, `_buttons`, `_footer`, `_header`, `_projects`, `_prose`, `_theme-toggle` | base site only |
@@ -148,7 +149,7 @@ None. The site has no expanding regions or tabs.
 
 ## 12.1 Layout components and generated rule
 
-`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`, and one `LinkCard` (`components/LinkCard.tsx`, props `name` and `url`) per entry of `SITES`; `LinkCard` renders the grid item `flex__small--12 flex__large--6 flex__wide--3` (four cards per row from `$medium-screen`). The site has no generated rule. Class names in `index.html` count as markup uses.
+`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`, and one `LinkCard` (`components/LinkCard.tsx`, props `name` and `url`) per entry of `SITES`; `LinkCard` renders the grid item `flex__small--12 flex__large--6 flex__wide--3` (four cards per row from `$large-screen`). The site has no generated rule. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
