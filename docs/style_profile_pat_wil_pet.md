@@ -8,7 +8,7 @@ Profile for the SCSS style guide (§16). It holds every fact specific to pat.wil
 
 ## 0.13 Code outside the styles
 
-Behavior of every file under `src/` other than `main.tsx`, `App.tsx` and `styles/` is Unknown until read (0.13).
+Behavior of every file under `src/` other than `main.tsx`, `App.tsx`, `components/LinkCard.tsx` and `styles/` is Unknown until read (0.13).
 
 ## 1.1 Layout
 
@@ -148,7 +148,7 @@ None. The site has no expanding regions or tabs.
 
 ## 12.1 Layout components and generated rule
 
-`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`. The site has no generated rule. Class names in `index.html` count as markup uses.
+`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`, and one `LinkCard` (`components/LinkCard.tsx`, props `name` and `url`) per entry of `SITES`; `LinkCard` renders the grid item `flex__small--12 flex__large--6 flex__wide--3` (four cards per row from `$medium-screen`). The site has no generated rule. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -169,7 +169,7 @@ Markup hooks with no rule: none.
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. Every class in `App.tsx` is a static string.
+Applies (React). Classes are set with `className`. Every class in `App.tsx` and `LinkCard.tsx` is a static string.
 
 ## 15.9 Checker settings
 
