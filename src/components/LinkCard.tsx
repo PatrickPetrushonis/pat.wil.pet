@@ -9,7 +9,7 @@ interface LinkCardProps {
 // to the embedding page, so the open link shows whether or not the frame loads.
 export function LinkCard({ name, url }: LinkCardProps) {
   return (
-    <article className="flex__small--12 flex__large--6 flex__wide--3">
+    <article className="flex__small--12 flex__large--6">
       <div className="link-card">
         <div className="link-card__bar">
           <h2 className="link-card__title">{name}</h2>
