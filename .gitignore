@@ -25,3 +25,14 @@ dist-ssr
 .env
 .env.*
 !.env.example
+*.tsbuildinfo
+.cache
+.eslintcache
+.stylelintcache
+.npm
+.nyc_output
+.parcel-cache
+.yarn-integrity
+coverage
+vite.config.ts.timestamp-*
+Thumbs.db
