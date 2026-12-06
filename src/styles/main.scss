@@ -1,8 +1,9 @@
+@use 'utilities' as util;
 @use 'utilities/themes';
 
 @use 'base/base';
 @use 'base/app-root';
-@use 'base/grid';
+@use 'base/grid' with ($wide-screen: util.$large-screen);
 
 @use 'components/sections';
 @use 'components/link-cards';
