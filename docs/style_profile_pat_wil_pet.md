@@ -200,3 +200,21 @@ Applies (React). Classes are set with `className`. Every class in `App.tsx`, `Li
 - WCAG 1.4.3 Contrast (Minimum): <https://w3c.github.io/wcag/understanding/contrast-minimum.html>
 - WCAG 1.4.11 Non-text Contrast: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>
 - Sass mixed declarations (`mixed-decls`): <https://sass-lang.com/d/mixed-decls>
+
+## 0.18 Layout audit exceptions
+
+| Item and property | Reason |
+|---|---|
+| `main a "Open patrickpetrushonis.com" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main a "Open eidetus.com" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main h2 "Patrick Petrushonis" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main h2 "Eidetus" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main a "Open ninelivesikigai.org" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main a "Open petlia.net" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main h2 "Nine Lives Ikigai" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `main h2 "Petlia" { box } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `#doc { scrollHeight } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `#wrap div.flex-content { rows } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `#wrap div.link-card__bar { rows } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `#wrap div.link-card__bar #2 { rows } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
+| `#wrap div.link-card__bar #3 { rows } @1366-1366` | Dashboard of deployed sites: four cards per row from 1366px with no section max-width, chosen by the owner. |
