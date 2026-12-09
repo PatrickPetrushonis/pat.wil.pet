@@ -41,7 +41,7 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins`, `_themes` | identical |
 | `utilities/_variables` | differs: `$header-height` and `$footer-height` are `0`; no `$header-height-mobile`, `$return-top-offset`, `$prose-*`, `$header-container` |
 | `base/_base` | identical |
-| `base/_grid` | differs: `.flex__wide--N` starts at `$large-screen` (the shared copy: `$medium-screen`) |
+| `base/_grid` | identical; `main.scss` loads it with `$wide-screen: util.$large-screen`, so `.flex__wide--N` starts at `$large-screen` (the shared default: `$medium-screen`) |
 | `base/_app-root` | new here |
 | `components/_sections` | differs: holds only `.section__content`, with no `max-width`; no `.section__container`, `.section__title`, `.section__rule--*`, `.flex__small--alt` |
 | `components/_link-cards` | new here |
