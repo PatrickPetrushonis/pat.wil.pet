@@ -8,3 +8,14 @@
   min-height: calc(100vh - #{$footer-height});
   padding-top: $header-height-mobile;
 }
+
+// The page's link list spans the full width of the content block.
+.dashboard {
+  box-sizing: border-box;
+  padding: $space-sm $space-md;
+  width: 100%;
+
+  @include breakpoint($small-screen) {
+    padding: $space-md;
+  }
+}

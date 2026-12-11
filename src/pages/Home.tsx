@@ -14,14 +14,11 @@ const SITES: readonly LinkSite[] = [
 
 const Home = () => (
   <div className="content">
-    <div className="section__container">
-      <div className="section__content">
-        <h1>Patrick Petrushonis</h1>
-        <div className="flex-content">
-          {SITES.map(({ name, url }) => (
-            <LinkCard key={url} name={name} url={url} />
-          ))}
-        </div>
+    <div className="dashboard">
+      <div className="flex-content">
+        {SITES.map(({ name, url }) => (
+          <LinkCard key={url} name={name} url={url} />
+        ))}
       </div>
     </div>
   </div>
