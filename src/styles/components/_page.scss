@@ -1,0 +1,10 @@
+@use '../utilities' as *;
+
+// A page's content block fills the viewport above the footer, which
+// Layout.tsx reserves below it. The header is fixed and overlays the top of
+// the page, so the block starts below it.
+.content {
+  box-sizing: border-box;
+  min-height: calc(100vh - #{$footer-height});
+  padding-top: $header-height-mobile;
+}

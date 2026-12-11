@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'sass:map';
+
 // Brand palette. Theme roles (surface, text, border, ...) map these
 // tokens to light and dark values in _themes.scss.
 $color-map: (
@@ -13,6 +16,10 @@ $color-map: (
     mid: #616161,
     dark: #424242,
     jet: #212121
+  ),
+  // The white the return-to-top arrow is set in.
+  mono: (
+    paper: #ffffff
   )
 );
 
@@ -20,6 +27,12 @@ $color-map: (
 // entry each. _themes.scss emits a custom property per entry in both themes.
 $site-roles-light: ();
 $site-roles-dark: ();
+
+// Translucent tone: the inset shadow of the button hover and the circle.
+$inset-shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+
+// Translucent tone: the text shadow of the button (gray `light` at 0.2).
+$text-shadow-button: color.change(map.get(map.get($color-map, gray), light), $alpha: 0.2);
 
 // Media query lower bounds (mobile first)
 $small-screen: 768px;
@@ -35,9 +48,15 @@ $space-sm: 11px;
 $space-md: 22px;
 $space-lg: 44px;
 
-// Fixed-bar geometry. This site has no fixed bars.
+// Fixed-bar geometry. The header is 65px tall: the logo button (16px line
+// + 2 x 11px padding + 2 x 2px border = 42px) + 2 x 11px margins + the 1px
+// border, and the theme toggle (40px + 2 x 12px + the border) matches it;
+// the footer is 55px. The header is fixed, so $header-height is 0: the shared
+// page shell reserves no top padding.
 $header-height: 0;
-$footer-height: 0;
+$header-height-mobile: 65px;
+$footer-height: 55px;
+$return-top-offset: $footer-height + $space-sm;
 
 // Motion
 $transition: all 0.3s ease-out;
@@ -45,3 +64,6 @@ $transition: all 0.3s ease-out;
 // Grid
 $grid-columns: 12;
 $grid-gutter: $space-md;
+
+// Vertical indices
+$header-container: 1010;

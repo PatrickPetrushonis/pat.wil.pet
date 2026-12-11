@@ -1,33 +1,37 @@
-import { LinkCard } from './components/LinkCard';
-import { ThemeToggle } from './components/ThemeToggle';
-import { THEME_TOGGLE } from './utils/theme';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-interface LinkSite {
-  name: string;
-  url: string;
-}
+import { Layout } from './components/Layout';
+import { PageSection } from './components/PageSection';
+import Home from './pages/Home';
+// Import other pages as you create them
+// import About from './pages/About';
 
-const SITES: readonly LinkSite[] = [
-  { name: 'Patrick Petrushonis', url: 'https://patrickpetrushonis.com/' },
-  { name: 'Eidetus', url: 'https://eidetus.com/' },
-  { name: 'Nine Lives Ikigai', url: 'https://ninelivesikigai.org/' },
-  { name: 'Petlia', url: 'https://petlia.net/' },
-];
-
-export default function App() {
+function App() {
   return (
-    <div className="main-container">
-      {THEME_TOGGLE && <ThemeToggle />}
-      <main className="main-content">
-        <div className="section__content">
-          <h1>Patrick Petrushonis</h1>
-          <div className="flex-content">
-            {SITES.map(({ name, url }) => (
-              <LinkCard key={url} name={name} url={url} />
-            ))}
-          </div>
-        </div>
-      </main>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={
+          <Layout pagename="Links">
+            <Home />
+          </Layout>
+        } />
+
+        {/* Add other routes as needed */}
+
+        {/* 404 page */}
+        <Route path="*" element={
+          <Layout pagename="Page Not Found">
+            <div className="content">
+              <PageSection>
+                <h1>404 - Page Not Found</h1>
+                <p>The page you're looking for doesn't exist.</p>
+              </PageSection>
+            </div>
+          </Layout>
+        } />
+      </Routes>
+    </Router>
   );
 }
+
+export default App;

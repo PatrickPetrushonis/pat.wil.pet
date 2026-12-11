@@ -1,0 +1,30 @@
+import { LinkCard } from '../components/LinkCard';
+
+interface LinkSite {
+  name: string;
+  url: string;
+}
+
+const SITES: readonly LinkSite[] = [
+  { name: 'Patrick Petrushonis', url: 'https://patrickpetrushonis.com/' },
+  { name: 'Eidetus', url: 'https://eidetus.com/' },
+  { name: 'Nine Lives Ikigai', url: 'https://ninelivesikigai.org/' },
+  { name: 'Petlia', url: 'https://petlia.net/' },
+];
+
+const Home = () => (
+  <div className="content">
+    <div className="section__container">
+      <div className="section__content">
+        <h1>Patrick Petrushonis</h1>
+        <div className="flex-content">
+          {SITES.map(({ name, url }) => (
+            <LinkCard key={url} name={name} url={url} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+export default Home;

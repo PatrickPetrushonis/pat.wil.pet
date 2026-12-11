@@ -1,25 +1,41 @@
 @use '../utilities' as *;
 
-// Sits in the top right corner of .main-container, which is position:
-// relative. [data-theme] on <html> (index.html, ThemeToggle.tsx) selects which
-// icon shows.
+// Sits in .header-controls after the logo and floats right. 40px tall with
+// 12px margins gives the 65px mobile bar (64px plus the 1px border); 38px
+// with $space-sm margins matches .button above $small-screen.
+// Script-toggled: .header-container--slim (Header.tsx) removes the
+// vertical margins above $small-screen; [data-theme] on <html>
+// (index.html, ThemeToggle.tsx) selects which icon shows.
 .theme-toggle {
-  position: absolute;
-  top: $space-sm;
-  right: $space-md;
   align-items: center;
   background: transparent;
-  border: 1px solid theme(border);
-  color: theme(text);
+  border: none;
+  border-radius: 0;
+  color: color(gray, light);
   cursor: pointer;
   display: flex;
-  height: 42px;
+  float: right;
+  height: 40px;
   justify-content: center;
+  margin: 12px $space-md 12px 0;
   padding: 0;
   transition: $transition;
-  width: 42px;
+  width: 40px;
 
-  &:hover { background-color: theme(border-subtle); }
+  &:hover { background-color: color(primary, mid); }
+
+  @include breakpoint($small-screen) {
+    height: 38px;
+    margin: $space-sm $space-md $space-sm 0;
+    width: 38px;
+  }
+}
+
+.header-container--slim .theme-toggle {
+  @include breakpoint($small-screen) {
+    margin-bottom: 0;
+    margin-top: 0;
+  }
 }
 
 .theme-toggle__icon {

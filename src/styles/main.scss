@@ -5,8 +5,12 @@
 @use 'base/app-root';
 @use 'base/grid' with ($wide-screen: util.$large-screen);
 
+@use 'components/page';
+@use 'components/header';
+@use 'components/theme-toggle';
+@use 'components/footer';
+@use 'components/buttons';
 @use 'components/sections';
 @use 'components/link-cards';
-@use 'components/theme-toggle';
 
 @use 'utilities/helpers';
