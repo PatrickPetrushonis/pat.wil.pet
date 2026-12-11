@@ -1,6 +1,6 @@
 interface LinkCardProps {
-  name: string
-  url: string
+  name: string;
+  url: string;
 }
 
 // A framed preview of a site with an open link. The grid classes size the card:
@@ -26,5 +26,5 @@ export function LinkCard({ name, url }: LinkCardProps) {
         />
       </div>
     </article>
-  )
+  );
 }

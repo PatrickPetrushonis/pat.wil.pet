@@ -1,32 +1,32 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 
-import { applyTheme, currentTheme, readStoredTheme, storeTheme } from '../utils/theme'
-import type { Theme } from '../utils/theme'
+import { applyTheme, currentTheme, readStoredTheme, storeTheme } from '../utils/theme';
+import type { Theme } from '../utils/theme';
 
 // Switches between light and dark. The inline script in index.html sets
 // data-theme before first paint; this component flips it and remembers the
 // choice. With no saved choice it follows the operating system live.
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(currentTheme)
+  const [theme, setTheme] = useState<Theme>(currentTheme);
 
   useEffect(() => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
     const follow = (event: MediaQueryListEvent) => {
-      if (readStoredTheme() !== null) return
-      const next: Theme = event.matches ? 'dark' : 'light'
-      applyTheme(next)
-      setTheme(next)
-    }
-    prefersDark.addEventListener('change', follow)
-    return () => prefersDark.removeEventListener('change', follow)
-  }, [])
+      if (readStoredTheme() !== null) return;
+      const next: Theme = event.matches ? 'dark' : 'light';
+      applyTheme(next);
+      setTheme(next);
+    };
+    prefersDark.addEventListener('change', follow);
+    return () => prefersDark.removeEventListener('change', follow);
+  }, []);
 
   const handleClick = () => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
-    applyTheme(next)
-    storeTheme(next)
-    setTheme(next)
-  }
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    storeTheme(next);
+    setTheme(next);
+  };
 
   return (
     <button
@@ -54,5 +54,5 @@ export function ThemeToggle() {
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
       </svg>
     </button>
-  )
+  );
 }

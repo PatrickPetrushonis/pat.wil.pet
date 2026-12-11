@@ -1,10 +1,10 @@
-import { LinkCard } from './components/LinkCard'
-import { ThemeToggle } from './components/ThemeToggle'
-import { THEME_TOGGLE } from './utils/theme'
+import { LinkCard } from './components/LinkCard';
+import { ThemeToggle } from './components/ThemeToggle';
+import { THEME_TOGGLE } from './utils/theme';
 
 interface LinkSite {
-  name: string
-  url: string
+  name: string;
+  url: string;
 }
 
 const SITES: readonly LinkSite[] = [
@@ -12,7 +12,7 @@ const SITES: readonly LinkSite[] = [
   { name: 'Eidetus', url: 'https://eidetus.com/' },
   { name: 'Nine Lives Ikigai', url: 'https://ninelivesikigai.org/' },
   { name: 'Petlia', url: 'https://petlia.net/' },
-]
+];
 
 export default function App() {
   return (
@@ -29,5 +29,5 @@ export default function App() {
         </div>
       </main>
     </div>
-  )
+  );
 }
