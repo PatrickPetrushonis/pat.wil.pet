@@ -27,9 +27,9 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _sections.scss        page section width and padding
-    ├── _link-cards.scss      framed site preview and open link
-    └── _theme-toggle.scss    light/dark toggle button
+    ├── _page.scss  _header.scss  _header-tokens.scss  _theme-toggle.scss
+    ├── _footer.scss  _footer-tokens.scss  _buttons.scss  _buttons-tokens.scss
+    └── _sections.scss  _sections-tokens.scss  _link-cards.scss
 ```
 
 ## 1.4 Reference site
@@ -39,14 +39,16 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | Partial | Relation to the base site |
 |---|---|
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins`, `_themes` | identical |
-| `utilities/_variables` | differs: `$header-height` and `$footer-height` are `0`; no `$header-height-mobile`, `$return-top-offset`, `$prose-*`, `$header-container` |
+| `utilities/_variables` | differs: `$header-height` is `0`; no `$prose-*` tokens |
 | `base/_base` | identical |
 | `base/_grid` | identical; `main.scss` loads it with `$wide-screen: util.$large-screen`, so `.flex__wide--N` starts at `$large-screen` (the shared default: `$medium-screen`) |
 | `base/_app-root` | new here |
-| `components/_sections` | differs: holds only `.section__content`, with no `max-width`; no `.section__container`, `.section__title`, `.section__rule--*`, `.flex__small--alt` |
+| `components/_header`, `_footer`, `_buttons`, `_sections` | the packs' copies (header, footer, buttons and sections styles packs), each with its token partial; `_sections` has no `.section__title`, `.section__rule--*`, `.flex__small--alt` |
+| `components/_theme-toggle` | differs: the header-bar version that eidetus and petlia share |
 | `components/_link-cards` | new here |
+| `components/_page` | new here |
 | `main.scss` | differs: loads this repository's partials |
-| `_about`, `_buttons`, `_footer`, `_header`, `_projects`, `_prose`, `_theme-toggle` | base site only |
+| `_about`, `_projects`, `_prose` | base site only |
 
 The checker does not compare this table; 1.4.3 covers it.
 
@@ -54,23 +56,24 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `mono` (`paper`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$footer-height` 0 |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Motion | `$transition` (`all 0.3s ease-out`) |
+| Shadows | `$inset-shadow`, `$text-shadow-button` |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
-| Layering | None |
+| Layering | `$header-container` (z-index) |
 
 ## 2.3 Derived values
 
-The site has no fixed bar, so `$header-height` and `$footer-height` are `0`; `.main-content` in `_base.scss` reserves nothing. A fixed bar added later sets both tokens from its component's own sizes (2.3.2). No script constant mirrors a CSS value.
+`$header-height-mobile` equals the theme toggle (40px) + 2 × 12px margins + the 1px border = 65px. `$header-height` is `0` because the bar is fixed over the page: `.content` pads its top by `$header-height-mobile`. The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
 ## 3.1 Brand elements
 
-`color()` applies to the brand fill `.link-card__open`.
+`color()` applies to `.header-container`, `.footer-container`, `.section__content--construction` and the brand fills `.button`, `.button__return-top` and `.link-card__open`.
 
 ## 3.2 Roles
 
@@ -88,7 +91,7 @@ The site has no fixed bar, so `$header-height` and `$footer-height` are `0`; `.m
 
 ## 3.4 Theme mechanics
 
-An inline script in `index.html`'s `<head>` sets `data-theme` before first paint: the saved choice if there is one, otherwise the operating system preference. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `true`; with `false` the site shows only in `DEFAULT_THEME` (`light`) and `App.tsx` does not render `ThemeToggle.tsx`. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default. Before the toggle the site followed the operating system only, through the `prefers-color-scheme` block of `_themes.scss` (3.4.8); a visitor with no saved choice still gets that.
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint: the saved choice if there is one, otherwise the operating system preference. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.config.ts` (and `TOGGLE` in the `index.html` script) is `true`; with `false` the site shows only in `DEFAULT_THEME` (`light`) and `Header.tsx` does not render `ThemeToggle.tsx`. `index.html` hard-codes the flag and default that `utils/theme.config.ts` holds, and the `localStorage` key (`theme`) that `utils/theme.ts` holds. Before the toggle the site followed the operating system only, through the `prefers-color-scheme` block of `_themes.scss` (3.4.8); a visitor with no saved choice still gets that.
 
 ## 3.5 Contrast
 
@@ -138,7 +141,7 @@ None.
 
 ## 11.5 Control sizes
 
-`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide.
+`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide. The theme toggle is 38px (wide) and 40px (narrow); return-to-top is 44px.
 
 ## 11.7 Status text
 
@@ -146,23 +149,32 @@ None. The site has no status indicators.
 
 ## 11.8 Expanding regions and tabs
 
-None. The site has no expanding regions or tabs.
+None. The header menu (`Nav.tsx`) renders nothing for an empty `HEADER_NAV`, so no region expands here.
 
 ## 12.1 Layout components and generated rule
 
-`App` (`App.tsx`) is both the layout component and the page-section component: it renders `.main-container > .main-content > .section__content`, and one `LinkCard` (`components/LinkCard.tsx`, props `name` and `url`) per entry of `SITES`; `LinkCard` renders the grid item `flex__small--12 flex__large--6 flex__wide--3` (four cards per row from `$large-screen`). The site has no generated rule. Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`Layout.tsx`). `App.tsx` renders `Layout` with `pagename` around `Home` (`pages/Home.tsx`), which renders `.content > .dashboard > .flex-content` and one `LinkCard` (`components/LinkCard.tsx`, props `name` and `url`) per entry of `SITES`; `LinkCard` renders the grid item `flex__small--12 flex__large--6 flex__wide--3` (four cards per row from `$large-screen`). The page-section component `PageSection` (`PageSection.tsx`) is not used by a page. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
+| `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
+| `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
+
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 
 ## 12.3 Components and hooks
 
 | Partial | Classes | Appearance |
 |---|---|---|
-| `_sections` | `.section__content` | Layout only |
+| `_page` | `.content`, `.dashboard` | Layout only |
+| `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
+| `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
+| `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
 | `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
@@ -170,11 +182,13 @@ None. The site has no expanding regions or tabs.
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: none.
+Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`.
+
+The `.nav__*` hooks and `.is-open` are the header menu's markup in `Nav.tsx`; this site styles none of them (it has no `nav-styles` pack) and renders none while `HEADER_NAV` is empty.
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. Every class in `App.tsx`, `LinkCard.tsx` and `ThemeToggle.tsx` is a static string.
+Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`visible ? 'button__return-top is-visible' : 'button__return-top'`). Every other class in `Home.tsx`, `LinkCard.tsx` and `ThemeToggle.tsx` is a static string.
 
 ## 15.9 Checker settings
 
@@ -185,6 +199,7 @@ Applies (React). Classes are set with `className`. Every class in `App.tsx`, `Li
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:fill-strong` |
+| `text-shadow files` | `components/_buttons-tokens.scss`, `utilities/_variables.scss` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
