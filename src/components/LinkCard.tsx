@@ -13,7 +13,12 @@ export function LinkCard({ name, url }: LinkCardProps) {
       <div className="link-card">
         <div className="link-card__bar">
           <h2 className="link-card__title">{name}</h2>
-          <a className="link-card__open" href={url}>
+          <a
+            className="link-card__open"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Open {new URL(url).hostname}
           </a>
         </div>
