@@ -1,8 +1,8 @@
 @use '../utilities' as *;
 
-// Sits in .header-controls after the logo and floats right. 40px tall with
-// 12px margins gives the 65px mobile bar (64px plus the 1px border); 38px
-// with $space-sm margins matches .button above $small-screen.
+// Sits in .header-controls after the logo and floats right. 42px tall with
+// $space-sm margins matches .button (16px line-height + 2 × $space-sm padding
+// + 2 × 2px border): the 64px row of the 65px bar, which adds the 1px border.
 // Script-toggled: .header-container--slim (Header.tsx) removes the
 // vertical margins above $small-screen; [data-theme] on <html>
 // (index.html, ThemeToggle.tsx) selects which icon shows.
@@ -15,20 +15,14 @@
   cursor: pointer;
   display: flex;
   float: right;
-  height: 40px;
+  height: 42px;
   justify-content: center;
-  margin: 12px $space-md 12px 0;
+  margin: $space-sm $space-md $space-sm 0;
   padding: 0;
   transition: $transition;
-  width: 40px;
+  width: 42px;
 
   &:hover { background-color: color(primary, mid); }
-
-  @include breakpoint($small-screen) {
-    height: 38px;
-    margin: $space-sm $space-md $space-sm 0;
-    width: 38px;
-  }
 }
 
 .header-container--slim .theme-toggle {
