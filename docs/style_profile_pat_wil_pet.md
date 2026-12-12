@@ -182,7 +182,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`.
+Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.nav__primary`.
 
 The `.nav__*` hooks and `.is-open` are the header menu's markup in `Nav.tsx`; this site styles none of them (it has no `nav-styles` pack) and renders none while `HEADER_NAV` is empty.
 
