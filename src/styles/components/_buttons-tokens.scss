@@ -11,5 +11,6 @@ $hover-background-color: null;
 $hover-border: 2px solid color(primary, light);
 $hover-box-shadow: 1px 1px 2px 0 $inset-shadow inset;
 $hover-text-shadow: 0 0 1px color(gray, light);
-$return-top-background-color: color(gray, jet);
+$return-top-background-color: $background-color;
+$return-top-border: $border;
 $return-top-color: color(mono, paper);

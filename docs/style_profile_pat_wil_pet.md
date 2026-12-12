@@ -173,7 +173,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_page` | `.content`, `.dashboard` | Layout only |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
-| `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
+| `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
 | `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
