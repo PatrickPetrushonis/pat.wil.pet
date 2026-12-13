@@ -56,7 +56,6 @@ $space-lg: 44px;
 $header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
-$return-top-offset: $footer-height + $space-sm;
 
 // Motion
 $transition: all 0.3s ease-out;
@@ -67,3 +66,4 @@ $grid-gutter: $space-md;
 
 // Vertical indices
 $header-container: 1010;
+$button-return-top: 1011;
