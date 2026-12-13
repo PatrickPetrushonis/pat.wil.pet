@@ -4,7 +4,7 @@
 // compiled CSS.
 $background-color: null;
 $border: null;
-$border-radius: 10px;
+$border-radius: null;
 $box-shadow: null;
 $text-shadow: null;
 $hover-background-color: color(primary, mild);
@@ -17,10 +17,10 @@ $return-top-color: color(mono, paper);
 
 // Color of a hovered button.
 $hover-color: null;
-$primary-background-color: null;
+$primary-background-color: color(primary, mild);
 $primary-border-color: null;
 $primary-color: null;
-$primary-hover-background-color: null;
+$primary-hover-background-color: color(primary, mid);
 $primary-hover-border-color: null;
 $primary-hover-color: null;
 $secondary-background-color: null;

@@ -73,7 +73,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, `.section__content--construction` and the brand fills `.button`, `.button__return-top` and `.link-card__open`.
+`color()` applies to `.header-container`, `.footer-container`, `.section__content--construction` and the brand fills `.button`, `.button--primary` and `.button__return-top`.
 
 ## 3.2 Roles
 
@@ -175,7 +175,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
-| `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
+| `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; the open link is a primary button with no margin |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |

@@ -14,7 +14,7 @@ export function LinkCard({ name, url }: LinkCardProps) {
         <div className="link-card__bar">
           <h2 className="link-card__title">{name}</h2>
           <a
-            className="link-card__open"
+            className="link-card__open button button--primary"
             href={url}
             target="_blank"
             rel="noopener noreferrer"

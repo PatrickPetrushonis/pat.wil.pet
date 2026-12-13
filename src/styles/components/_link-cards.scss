@@ -32,19 +32,5 @@
 }
 
 .link-card__open {
-  background-color: color(primary, mild);
-  color: color(gray, light);
-  display: inline-block;
-  font-size: 16px;
-  line-height: 16px;
-  min-width: 80px;
-  padding: $space-sm $space-md;
-  text-align: center;
-  text-decoration: none;
-  transition: $transition;
-
-  &:hover {
-    background-color: color(primary, mid);
-    text-decoration: none;
-  }
+  margin: 0;
 }
