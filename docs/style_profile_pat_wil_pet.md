@@ -173,7 +173,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_page` | `.content`, `.dashboard` | Layout only |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
-| `_buttons` | `.button`, `.button__return-top` | Brand fills |
+| `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
 | `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; brand fill on the open link |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
@@ -182,7 +182,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary`.
+Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`.
 
 The `.nav__*` hooks and `.is-open` are the header menu's markup in `Nav.tsx`; this site styles none of them (it has no `nav-styles` pack) and renders none while `HEADER_NAV` is empty.
 
