@@ -69,7 +69,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height-mobile` equals the theme toggle (40px) + 2 × 12px margins + the 1px border = 65px. `$header-height` is `0` because the bar is fixed over the page: `.content` pads its top by `$header-height-mobile`. The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
+`$header-height-mobile` equals the theme toggle (42px) + 2 × `$space-sm` margins + the 1px border = 65px. `$header-height` is `0` because the bar is fixed over the page: `.content` pads its top by `$header-height-mobile`. The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
 ## 3.1 Brand elements
 
@@ -141,7 +141,7 @@ None.
 
 ## 11.5 Control sizes
 
-`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide. The theme toggle is 38px (wide) and 40px (narrow); return-to-top is 44px.
+`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide. The theme toggle is 42px; return-to-top is 44px.
 
 ## 11.7 Status text
 
