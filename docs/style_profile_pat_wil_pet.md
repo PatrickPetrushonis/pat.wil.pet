@@ -34,7 +34,7 @@ src/styles/
 
 ## 1.4 Reference site
 
-The reference site is the base site (`patrick-petrushonis`, profile `style_profile_base_site.md`). These partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
+The reference site is the base site. These partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
 
 | Partial | Relation to the base site |
 |---|---|
@@ -44,7 +44,7 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | `base/_grid` | identical; `main.scss` loads it with `$wide-screen: util.$large-screen`, so `.flex__wide--N` starts at `$large-screen` (the shared default: `$medium-screen`) |
 | `base/_app-root` | new here |
 | `components/_header`, `_footer`, `_buttons`, `_sections` | the packs' copies (header, footer, buttons and sections styles packs), each with its token partial; `_sections` has no `.section__title`, `.section__rule--*`, `.flex__small--alt` |
-| `components/_theme-toggle` | differs: the header-bar version that eidetus and petlia share |
+| `components/_theme-toggle` | differs: the header-bar version |
 | `components/_link-cards` | new here |
 | `components/_page` | new here |
 | `main.scss` | differs: loads this repository's partials |
