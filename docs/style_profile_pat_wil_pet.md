@@ -27,7 +27,7 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _page.scss  _header.scss  _header-tokens.scss  _theme-toggle.scss
+    ├── _page.scss  _header.scss  _header-tokens.scss  _theme-toggle.scss  _theme-toggle-tokens.scss
     ├── _footer.scss  _footer-tokens.scss  _buttons.scss  _buttons-tokens.scss
     └── _sections.scss  _sections-tokens.scss  _link-cards.scss
 ```
@@ -44,7 +44,7 @@ The reference site is the base site. These partials are copies of its files with
 | `base/_grid` | identical; `main.scss` loads it with `$wide-screen: util.$large-screen`, so `.flex__wide--N` starts at `$large-screen` (the shared default: `$medium-screen`) |
 | `base/_app-root` | new here |
 | `components/_header`, `_footer`, `_buttons`, `_sections` | the packs' copies (header, footer, buttons and sections styles packs), each with its token partial; `_sections` has no `.section__title`, `.section__rule--*`, `.flex__small--alt` |
-| `components/_theme-toggle` | differs: the header-bar version |
+| `components/_theme-toggle` | identical (the `theme-toggle-styles` pack) |
 | `components/_link-cards` | new here |
 | `components/_page` | new here |
 | `main.scss` | differs: loads this repository's partials |
