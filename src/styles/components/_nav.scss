@@ -1,0 +1,127 @@
+@use 'sass:math';
+@use '../utilities' as *;
+@use 'nav-tokens' as tokens;
+
+// Header menu (Nav.tsx), inside .header-controls (_header.scss): a list that opens from the
+// hamburger below $nav-screen and a row from it up. Needs $nav-toggle-size, $nav-screen and
+// $z-nav-toggle in _variables.scss.
+// State-toggled: .is-open on .nav__menu (set by Nav.tsx from the menu checkbox).
+.nav__container {
+  float: right;
+
+  @include breakpoint($nav-screen) {
+    margin-right: tokens.$container-margin-right;
+  }
+}
+
+// The hamburger is positioned against the fixed .header-container and centered in its bar:
+// (bar height - 1px border - icon size) / 2.
+.nav__toggle {
+  position: absolute;
+  top: math.div($header-height-mobile - 1px - $nav-toggle-size, 2);
+  right: $space-md;
+  display: block;
+  height: $nav-toggle-size;
+  width: $nav-toggle-size;
+
+  // The checkbox is transparent and covers the icon, so its focus ring shows on the icon.
+  input[type='checkbox'] {
+    position: absolute;
+    cursor: pointer;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: $z-nav-toggle;
+
+    &:checked + .nav__toggle-icon {
+      background-color: transparent;
+    }
+
+    &:checked + .nav__toggle-icon:before {
+      transform: rotate(-45deg) translate(-4px, 12px);
+    }
+
+    &:checked + .nav__toggle-icon:after {
+      transform: rotate(45deg) translate(-1px, -8px);
+    }
+
+    &:focus-visible + .nav__toggle-icon {
+      outline: 2px solid color(gray, light);
+      outline-offset: 2px;
+    }
+  }
+
+  @include breakpoint($nav-screen) {
+    display: none;
+  }
+}
+
+.nav__toggle-icon {
+  position: absolute;
+  top: calc(50% - #{$space-xs});
+  background-color: tokens.$toggle-color;
+  display: block;
+  height: 5px;
+  transition: tokens.$toggle-icon-transition;
+  width: 100%;
+
+  &:before,
+  &:after {
+    position: absolute;
+    background-color: tokens.$toggle-color;
+    content: '';
+    display: block;
+    height: 5px;
+    transition: $transition;
+    width: 100%;
+  }
+
+  &:before { top: -9px; }
+  &:after { top: 9px; }
+}
+
+.nav__menu {
+  display: none;
+  letter-spacing: tokens.$menu-letter-spacing;
+  margin: 0;
+  padding: tokens.$menu-padding;
+  text-transform: tokens.$menu-text-transform;
+
+  li {
+    display: inline-block;
+    font-weight: 600;
+    margin-left: tokens.$menu-item-margin-left;
+    padding: tokens.$menu-item-padding;
+    vertical-align: top;
+  }
+
+  &.is-open {
+    display: block;
+    margin: ($header-height-mobile - $space-sm) 0 0;
+
+    li {
+      display: block;
+      margin: 0;
+      text-align: tokens.$menu-open-text-align;
+    }
+  }
+
+  @include breakpoint($nav-screen) {
+    display: inline-block;
+  }
+}
+
+// An entry that is not primary: a .button in the look of the entry tokens. A token left null
+// leaves its declaration out, so the entry keeps the site's .button. The rules win over the
+// button's own hover by specificity. A primary entry is .button--primary (Nav.tsx), the primary
+// variant of the site's button styles.
+.nav__menu .button:not(.button--primary) {
+  background-color: tokens.$entry-background-color;
+  border-color: tokens.$entry-border-color;
+
+  &:hover {
+    background-color: tokens.$entry-hover-background-color;
+    border-color: tokens.$entry-hover-border-color;
+  }
+}

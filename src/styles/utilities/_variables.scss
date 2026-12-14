@@ -57,6 +57,10 @@ $header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
 
+// Controls: the header menu's hamburger is $nav-toggle-size, and the menu opens from it below $nav-screen.
+$nav-toggle-size: 28px;
+$nav-screen: $small-screen;
+
 // Motion
 $transition: all 0.3s ease-out;
 
@@ -67,3 +71,4 @@ $grid-gutter: $space-md;
 // Vertical indices
 $header-container: 1010;
 $button-return-top: 1011;
+$z-nav-toggle: 1;

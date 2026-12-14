@@ -1,0 +1,17 @@
+@use '../utilities' as *;
+
+// Header menu values. A value left null leaves its declaration out of the
+// compiled CSS.
+$entry-background-color: null;
+$entry-border-color: null;
+$entry-hover-background-color: null;
+$entry-hover-border-color: null;
+$toggle-color: color(gray, light);
+$toggle-icon-transition: $transition;
+$menu-letter-spacing: 0.075em;
+$menu-text-transform: uppercase;
+$menu-open-text-align: null;
+$container-margin-right: $space-md;
+$menu-padding: null;
+$menu-item-margin-left: $space-sm;
+$menu-item-padding: null;

@@ -27,7 +27,7 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _page.scss  _header.scss  _header-tokens.scss  _theme-toggle.scss  _theme-toggle-tokens.scss
+    ├── _page.scss  _header.scss  _header-tokens.scss  _nav.scss  _nav-tokens.scss  _theme-toggle.scss  _theme-toggle-tokens.scss
     ├── _footer.scss  _footer-tokens.scss  _buttons.scss  _buttons-tokens.scss
     └── _sections.scss  _sections-tokens.scss  _link-cards.scss
 ```
@@ -45,6 +45,7 @@ The reference site is the base site. These partials are copies of its files with
 | `base/_app-root` | new here |
 | `components/_header`, `_footer`, `_buttons`, `_sections` | the packs' copies (header, footer, buttons and sections styles packs), each with its token partial; `_sections` has no `.section__title`, `.section__rule--*`, `.flex__small--alt` |
 | `components/_theme-toggle` | identical (the `theme-toggle-styles` pack) |
+| `components/_nav` | new here: the `nav-styles` pack's copy, with its token partial |
 | `components/_link-cards` | new here |
 | `components/_page` | new here |
 | `main.scss` | differs: loads this repository's partials |
@@ -58,14 +59,15 @@ The checker does not compare this table; 1.4.3 covers it.
 |---|---|
 | Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `mono` (`paper`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` |
-| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
+| Controls | `$nav-toggle-size` 28px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Shadows | `$inset-shadow`, `$text-shadow-button` |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
-| Layering | `$header-container`, `$button-return-top` (z-index) |
+| Layering | `$header-container`, `$button-return-top`, `$z-nav-toggle` (z-index) |
 
 ## 2.3 Derived values
 
@@ -141,7 +143,7 @@ None.
 
 ## 11.5 Control sizes
 
-`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide. The theme toggle is 42px; return-to-top is 44px.
+`.link-card__open` is 38px tall (16px line-height + 2 × `$space-sm`) and at least 80px wide. The theme toggle is 42px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`): it covers the 28px menu icon, and it renders only while `HEADER_NAV` lists an entry.
 
 ## 11.7 Status text
 
@@ -162,6 +164,7 @@ The layout component is `Layout` (`Layout.tsx`). `App.tsx` renders `Layout` with
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
 | `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
 | `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
+| `.is-open` | `Nav.tsx` | `.nav__menu` | `_nav.scss` |
 | `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 
 Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
@@ -172,6 +175,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 |---|---|---|
 | `_page` | `.content`, `.dashboard` | Layout only |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
@@ -182,9 +186,9 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`.
+Markup hooks with no rule: `.nav__toggle-switch`.
 
-The `.nav__*` hooks and `.is-open` are the header menu's markup in `Nav.tsx`; this site styles none of them (it has no `nav-styles` pack) and renders none while `HEADER_NAV` is empty.
+`.nav__toggle-switch` is the hamburger checkbox in `Nav.tsx`; `_nav.scss` styles it by its `input[type='checkbox']` selector. The menu renders none of its markup while `HEADER_NAV` is empty.
 
 ## 12.4 Runtime class names
 
