@@ -57,7 +57,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `mono` (`paper`) |
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family` |
@@ -81,15 +81,15 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background | gray-light `#f5f5f5` | gray-jet `#212121` |
-| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
-| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#006cb2` | primary-light `#009bff` |
 | `focus` | Focus outline | primary-mild `#006cb2` | primary-light `#009bff` |
-| `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
-| `border-subtle` | Dividers, card borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
-| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid fills | gray-jet `#212121` | gray-mid `#616161` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, card borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills | gray-jet `#21262b` | gray-mid `#5a6877` |
 
 ## 3.4 Theme mechanics
 
@@ -101,13 +101,13 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.09 | 14.77, 8.57, 5.47 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 5.09, 5.68, 14.77 | 5.47, 8.57, **2.60** |
-| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 4.94 | 13.58, 7.10, 5.18 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 4.94, 5.08, 13.58 | 5.18, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The text of `.link-card__open` (`gray-light`) on its fill (`primary-mild`) is the same color pair as `link` on `surface` in the light theme, 5.09:1. The hover fill `primary-mid` is darker, so the ratio is higher.
+The text of `.link-card__open` (`gray-light`) on its fill (`primary-mild`) is the same color pair as `link` on `surface` in the light theme, 4.94:1. The hover fill `primary-mid` is darker, so the ratio is higher.
 
-Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. A control that uses `fill-strong` also carries `border-strong` and a text or weight change.
+Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. A control that uses `fill-strong` also carries `border-strong` and a text or weight change.
 
 ## 3.6 Color audit exceptions
 
@@ -116,8 +116,21 @@ A row names a selector and property the original colored and the new stylesheet 
 | Selector and property | Reason |
 |---|---|
 | `.link-card__open { background-color }` | `.link-card__open` is `button button--primary` (owner decision); `.button--primary` holds `#006cb2`. |
-| `.link-card__open { color }` | `.button` holds `#f5f5f5`. |
+| `.link-card__open { color }` | `.button` holds `#f0f2f3`. |
 | `.link-card__open:hover { background-color }` | `.button--primary:hover` holds `#005d99`. |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#f5f5f5` | `#f0f2f3` | `gray` `light` of the gray palette the sites share (owner, 2026-12-14). |
+| `#bdbdbd` | `#a9b2bc` | `gray` `mild` of the gray palette the sites share (owner, 2026-12-14). |
+| `#616161` | `#5a6877` | `gray` `mid` of the gray palette the sites share (owner, 2026-12-14). |
+| `#424242` | `#434c56` | `gray` `dark` of the gray palette the sites share (owner, 2026-12-14). |
+| `#212121` | `#21262b` | `gray` `jet` of the gray palette the sites share (owner, 2026-12-14). |
+| `#ffffff` | `#f0f2f3` | `mono` `paper`, the return-to-top arrow, is `gray` `light` (owner, 2026-12-14: off-white in place of pure white). |
 
 ## 4.3 Image mixins
 
