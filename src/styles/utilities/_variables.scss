@@ -27,9 +27,6 @@ $site-roles-dark: ();
 // Translucent tone: the inset shadow of the button hover and the circle.
 $inset-shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 
-// Translucent tone: the text shadow of the button (gray `light` at 0.2).
-$text-shadow-button: color.change(map.get(map.get($color-map, gray), light), $alpha: 0.2);
-
 // Media query lower bounds (mobile first)
 $small-screen: 768px;
 $medium-screen: 1024px;
@@ -53,7 +50,8 @@ $header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
 
-// Controls: the header menu's hamburger is $nav-toggle-size, and the menu opens from it below $nav-screen.
+// Controls: the header menu's hamburger is $nav-toggle-size, and the menu opens from it below
+// $nav-screen.
 $nav-toggle-size: 28px;
 $nav-screen: $small-screen;
 

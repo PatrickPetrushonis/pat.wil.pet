@@ -65,7 +65,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Controls | `$nav-toggle-size` 28px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
-| Shadows | `$inset-shadow`, `$text-shadow-button` |
+| Shadows | `$inset-shadow` |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 | Layering | `$header-container`, `$button-return-top`, `$z-nav-toggle` (z-index) |
 
