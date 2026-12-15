@@ -109,6 +109,16 @@ The text of `.link-card__open` (`gray-light`) on its fill (`primary-mild`) is th
 
 Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. A control that uses `fill-strong` also carries `border-strong` and a text or weight change.
 
+## 3.6 Color audit exceptions
+
+A row names a selector and property the original colored and the new stylesheet colors differently; the reason records the approved change.
+
+| Selector and property | Reason |
+|---|---|
+| `.link-card__open { background-color }` | `.link-card__open` is `button button--primary` (owner decision); `.button--primary` holds `#006cb2`. |
+| `.link-card__open { color }` | `.button` holds `#f5f5f5`. |
+| `.link-card__open:hover { background-color }` | `.button--primary:hover` holds `#005d99`. |
+
 ## 4.3 Image mixins
 
 None.
@@ -251,3 +261,4 @@ Applies (React). Classes are set with `className`. A state-dependent class is a 
 | `#fixed-top { bottom } @375-1366` | The page had no header; the pack header is fixed and 65px tall. |
 | `#header { rows } @375-1366` | The page had no header; the pack header is one row. |
 | `#fonts { loaded } @375-1366` | Cause not isolated: Oxygen 400 now loads beside 700 after the pack header and footer were added. |
+| `#wrap div.link-card__bar #2 { rows } @375-375` | `.link-card__open` is a `.button`: `font-size: 14px` below `$small-screen` where it was 16px; the second card's bar fits one row. |
