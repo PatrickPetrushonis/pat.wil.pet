@@ -75,7 +75,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, `.section__content--construction` and the brand fills `.button`, `.button--primary` and `.button__return-top`.
+`color()` applies to `.header-container`, `.footer-container` and the brand fills `.button`, `.button--primary` and `.button__return-top`.
 
 ## 3.2 Roles
 
@@ -191,9 +191,9 @@ The layout component is `Layout` (`Layout.tsx`). `App.tsx` renders `Layout` with
 | `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
-| `.section__content--construction` | none; the sections pack ships it | none | `_sections.scss` |
+| `.section__content--notice` | none; the sections pack ships it | none | `_sections.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.button--secondary`, `.button--gray`, `.section__content--construction`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.button--secondary`, `.button--gray`, `.section__content--notice`.
 
 ## 12.3 Components and hooks
 
@@ -204,7 +204,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
-| `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed |
+| `_sections` | `.section__container`, `.section__content`, `.content--center`, `.section__content--notice` | Themed |
 | `_link-cards` | `.link-card`, `.link-card__bar`, `.link-card__title`, `.link-card__open` | Themed; the open link is a primary button with no margin |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
