@@ -9,7 +9,7 @@ const SITES: readonly LinkSite[] = [
   { name: 'Patrick Petrushonis', url: 'https://patrickpetrushonis.com/' },
   { name: 'Eidetus', url: 'https://eidetus.com/' },
   { name: 'Nine Lives Ikigai', url: 'https://ninelivesikigai.org/' },
-  { name: 'Petlia', url: 'https://petlia.net/' },
+  { name: 'PETLIA', url: 'https://petlia.net/' },
 ];
 
 const Home = () => (
