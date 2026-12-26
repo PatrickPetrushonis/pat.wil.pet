@@ -14,6 +14,7 @@ const SITES: readonly LinkSite[] = [
 
 const Home = () => (
   <div className="content">
+    <h1 className="visually-hidden">Patrick Petrushonis</h1>
     <div className="dashboard">
       <div className="flex-content">
         {SITES.map(({ name, url }) => (
