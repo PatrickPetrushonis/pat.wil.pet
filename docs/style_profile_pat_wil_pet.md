@@ -62,7 +62,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$iframe-offset` 190px |
 | Controls | `$nav-toggle-size` 28px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Shadows | `$inset-shadow` |
@@ -71,7 +71,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height-mobile` equals the theme toggle (42px) + 2 × `$space-sm` margins + the 1px border = 65px. `$header-height` is `0` because the bar is fixed over the page: `.content` pads its top by `$header-height-mobile`. The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
+`$header-height-mobile` equals the theme toggle (42px) + 2 × `$space-sm` margins + the 1px border = 65px. `$header-height` is `0` because the bar is fixed over the page: `.content` pads its top by `$header-height-mobile`. The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value. `$iframe-offset` is the viewport height that a link card leaves free: at every width the card's `height` is `calc(100vh - $iframe-offset)` and its frame fills what the title bar leaves (owner decision, 2026-12-26).
 
 ## 3.1 Brand elements
 

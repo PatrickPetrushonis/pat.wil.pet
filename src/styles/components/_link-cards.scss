@@ -1,18 +1,22 @@
 @use '../utilities' as *;
 
 // A framed site and its open link. The link is always shown because a frame
-// blocked by the framed site's headers reports nothing to the page.
+// blocked by the framed site's headers reports nothing to the page. The card is the same
+// height at every width: the title bar takes one or two rows and the frame takes the rest.
 .link-card {
   background-color: theme(surface);
   border: 1px solid theme(border);
   display: flex;
   flex-direction: column;
+  height: calc(100vh - #{$iframe-offset});
   overflow: hidden;
 
   iframe {
     border: 0;
     border-top: 1px solid theme(border-subtle);
     display: block;
+    flex: 1 1 0;
+    min-height: 0;
   }
 }
 

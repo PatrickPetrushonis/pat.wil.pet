@@ -50,6 +50,10 @@ $header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
 
+// Viewport height a link card leaves free at every width: the header, the footer and the
+// margins and padding around the card.
+$iframe-offset: 190px;
+
 // Controls: the header menu's hamburger is $nav-toggle-size, and the menu opens from it below
 // $nav-screen.
 $nav-toggle-size: 28px;
